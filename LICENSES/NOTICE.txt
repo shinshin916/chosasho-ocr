@@ -1,0 +1,14 @@
+このツールは以下のオープンソースソフトウェア・モデルを同梱しています。
+
+- PaddleOCR.js (@paddleocr/paddleocr-js) - Apache License 2.0 - PaddlePaddle Authors
+- PP-OCRv6 small 文字検出・認識モデル(ONNX形式、設定ファイル inference.yml 付き) - Apache License 2.0 - PaddlePaddle Authors
+  PaddlePaddle公式のモデル配布物を light-ocr プロジェクトが再配布したもの(@arcships/light-ocr-model-ppocrv6-small)
+- ONNX Runtime Web (onnxruntime-web) - MIT License - Microsoft Corporation
+- OpenCV.js (@techstark/opencv-js) - Apache License 2.0
+- Clipper (clipper-lib) - Boost Software License 1.0 - Angus Johnson
+- js-yaml - MIT License
+- PDF.js (pdfjs-dist) - Apache License 2.0 - Mozilla Foundation
+- SheetJS Community Edition (xlsx) - Apache License 2.0
+- 氏名の読み辞書(dict/name_readings.json)- Mozc オープンソース辞書(dictionary_oss)の人名(姓・名)項目を抽出したもの
+  元データは IPAdic(NAIST)ほか。ライセンス全文は mozc-dictionary_oss_README_IPAdic.txt を参照
+- かな専用OCRモデル(models/PP-OCRv6_small_rec_kana.tar)- PP-OCRv6 small 認識モデルの出力候補を、かなに限定するよう改変したもの(Apache License 2.0)
