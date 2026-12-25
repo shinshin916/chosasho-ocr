@@ -335,6 +335,21 @@ export async function autoLoadZipDict() {
   return 0;
 }
 
+// ---------------- 既定テンプレートの自動読み込み ----------------
+// リポジトリの templates/default.json を置くだけで、一括読み取り画面がそれを自動で使うようにする。
+// 置いていない場合は null を返す(手動でのテンプレート選択にフォールバックする)。
+export async function autoLoadDefaultTemplate() {
+  try {
+    const res = await fetch(new URL("../templates/default.json", import.meta.url).href, { cache: "no-cache" });
+    if (!res.ok) return null;
+    const t = await res.json();
+    if (!Array.isArray(t.fields) || t.fields.length === 0) return null;
+    return t;
+  } catch {
+    return null;
+  }
+}
+
 export async function loadZipFromFile(file) {
   const map = parseZipCsv(await file.arrayBuffer());
   if (map.size === 0) throw new Error("郵便番号データとして読み取れませんでした(KEN_ALL.CSV形式か確認してください)");

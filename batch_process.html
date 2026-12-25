@@ -15,11 +15,24 @@
 </header>
 
 <div class="wrap">
+  <details class="panel" style="padding:12px 16px;">
+    <summary style="cursor:pointer; font-weight:bold;">使い方(クリックで開閉)</summary>
+    <ol class="manual-steps" style="margin-top:10px;">
+      <li>下の「② 読み取る調査書PDF」でスキャンしたPDFを選ぶ(複数選択可)</li>
+      <li>「③ 一括読み取り開始」を押す</li>
+      <li>黄色いマスは要確認(自信度が低い項目)</li>
+      <li>「Excelに出力」を押してから、このページを閉じる</li>
+    </ol>
+    <p style="margin:10px 0 0;">詳しい説明は <a href="manual.html">かんたんマニュアル</a> / <a href="help.html">詳しいヘルプ</a> をご覧ください。</p>
+  </details>
   <div class="panel">
     <div class="row">
-      <label>① テンプレート(テンプレート作成で保存したJSON)</label>
-      <input type="file" id="templateInput" accept="application/json,.json">
-      <div class="hint" id="templateHint"></div>
+      <label>① テンプレート</label>
+      <div id="templateHint" class="hint">確認中...</div>
+      <button id="templateOverrideToggle" class="btn-secondary btn-small" type="button" style="display:none;">別のテンプレートを使う(特別な場合のみ)</button>
+      <div id="templateRow" style="display:none;">
+        <input type="file" id="templateInput" accept="application/json,.json">
+      </div>
     </div>
     <div class="row" style="display:none;">
       <!-- この様式に郵便番号欄が無いため非表示。common.jsのautoLoadZipDict()自体は無害なのでそのまま動かしている -->

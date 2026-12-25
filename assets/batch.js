@@ -1,6 +1,6 @@
 import { enableDropZones } from "./dropzone.js";
 import { openPdf, closePdf, countPdfPages, renderPageAtDpi, processPage, releaseCanvas, getOcr, showStatus, escapeHtml,
-  autoLoadZipDict, loadZipFromFile, getZipSource } from "./common.js";
+  autoLoadZipDict, loadZipFromFile, getZipSource, autoLoadDefaultTemplate } from "./common.js";
 
 enableDropZones();
 
@@ -32,6 +32,26 @@ $("zipcodeInput").addEventListener("change", async (e) => {
 });
 
 // --- テンプレート ---
+// リポジトリに templates/default.json が置いてあれば、それを自動で使う(通常はテンプレート選択の操作は不要)。
+// 置いていない場合や「別のテンプレートを使う」を選んだ場合だけ、手動でのファイル選択になる。
+(async () => {
+  const t = await autoLoadDefaultTemplate();
+  if (t) {
+    template = t;
+    $("templateHint").textContent = `既定のテンプレートを自動で読み込みました:様式名「${t.formName || "(なし)"}」 / 項目数 ${t.fields.length}`;
+    buildResultHeader();
+    $("templateOverrideToggle").style.display = "";
+  } else {
+    $("templateHint").textContent = "既定のテンプレートが見つかりません。テンプレートファイル(.json)を選択してください。";
+    $("templateRow").style.display = "";
+  }
+})();
+
+$("templateOverrideToggle").addEventListener("click", () => {
+  $("templateRow").style.display = "";
+  $("templateOverrideToggle").style.display = "none";
+});
+
 $("templateInput").addEventListener("change", async (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -39,7 +59,7 @@ $("templateInput").addEventListener("change", async (e) => {
     const t = JSON.parse(await file.text());
     if (!Array.isArray(t.fields) || t.fields.length === 0) throw new Error("項目(fields)がありません");
     template = t;
-    $("templateHint").textContent = `読込完了: 様式名「${t.formName || "(なし)"}」 / 項目数 ${t.fields.length}`;
+    $("templateHint").textContent = `読込完了(手動選択): 様式名「${t.formName || "(なし)"}」 / 項目数 ${t.fields.length}`;
     buildResultHeader();
   } catch (err) {
     template = null;
