@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>調査書OCRツール かんたん操作マニュアル</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>調査書OCRツール かんたん操作マニュアル</h1>
+  <p>はじめて使う方向けの説明です。パソコンの操作が苦手でも大丈夫です。 <a href="index.html">トップへ戻る</a></p>
+</header>
+
+<div class="wrap" style="max-width:760px;">
+  <div class="panel manual">
+
+    <div class="manual-note">
+      これは、インターネットのページ(このサイト)だけで動くツールです。<br>
+      何かをインストールする必要はありません。パソコンの中に調査書のデータを送ったり、どこかの会社のサーバーに送ったりすることは一切ありません。すべてこのページを開いているパソコンの中だけで処理されます。
+    </div>
+
+    <h2>使う前に用意するもの</h2>
+    <ol class="manual-steps">
+      <li><b>テンプレートファイル</b>(拡張子が <code>.json</code> のファイル)を、担当の先生からメールやUSBメモリなどで受け取っておいてください。<br>
+        <span style="color:#555;">(このファイルが「どこに何が書いてあるか」を教えてくれる設定ファイルです。中に生徒の個人情報は入っていません。)</span></li>
+      <li>読み取りたい<b>調査書をスキャンしたPDFファイル</b>を用意してください。1人1ファイルでも、1つのPDFに複数人分(1ページ=1人)がまとまっていてもどちらでも構いません。</li>
+    </ol>
+
+    <h2>操作の手順</h2>
+    <ol class="manual-steps">
+      <li>このページの上にある「<a href="index.html">トップへ戻る</a>」からトップ画面を開き、「③ 一括読み取り」をクリックします。</li>
+      <li>「① テンプレートファイルを選択」というところで、受け取った <code>.json</code> ファイルを選びます。</li>
+      <li>「② 読み取る調査書PDF」というところで、読み取りたいPDFファイルを選びます(複数まとめて選べます)。</li>
+      <li>「一括読み取り開始」ボタンをクリックします。</li>
+      <li>読み取りが終わるまで待ちます。人数が多いと数分かかることがあります(画面に進み具合が表示されます)。</li>
+      <li>結果の表が出てきます。<b>黄色く色がついたマス</b>は、機械が「自信がない」と判断した部分です。念のため元のPDFと見比べて、正しいか確認してください。</li>
+      <li>「Excelに出力」ボタンをクリックすると、結果のExcelファイル(.xlsx)がパソコンに保存されます。</li>
+    </ol>
+
+    <div class="manual-warn">
+      結果はこのページを閉じると消えてしまいます。<b>必ず「Excelに出力」を押してから</b>ページを閉じてください。
+    </div>
+
+    <h2>うまくいかないとき</h2>
+    <p>枠の位置がずれていて正しく読めない、エラーが出て止まってしまう、といった場合は、無理に続けず、テンプレートを作った先生に「どのPDFで」「どんな表示が出たか」を伝えて相談してください。学校によって調査書の印字位置が少しだけ違うことがあり、その場合はテンプレートの調整が必要になることがあります。</p>
+
+  </div>
+</div>
+</body>
+</html>

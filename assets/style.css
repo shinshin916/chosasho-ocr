@@ -45,4 +45,14 @@ th { background: #f0f1f3; }
 .dropzone:hover, .dropzone:focus { border-color: #2c3e50; outline: none; }
 .dropzone.over { border-color: #2980b9; background: #eaf2fd; color: #1b5faa; }
 .dropzone.has-file { border-style: solid; border-color: #27ae60; background: #e6f4ea; color: #1e7e34; }
+/* かんたんマニュアル */
+.manual { font-size: 17px; line-height: 1.9; }
+.manual h2 { font-size: 20px; margin-top: 28px; }
+.manual-note { background: #eaf2fd; color: #1b5faa; border-radius: 8px; padding: 14px 18px; font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
+.manual-warn { background: #fff3cd; color: #7a5b00; border-radius: 8px; padding: 14px 18px; font-size: 15px; line-height: 1.8; margin: 16px 0; }
+.manual-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.manual-steps li { counter-increment: step; position: relative; padding: 10px 0 10px 48px; border-bottom: 1px dashed #ddd; }
+.manual-steps li:last-child { border-bottom: none; }
+.manual-steps li::before { content: counter(step); position: absolute; left: 0; top: 8px; width: 34px; height: 34px; border-radius: 50%; background: #2c3e50; color: #fff; font-size: 16px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.manual-steps b { color: #c0392b; }
 .dropzone.flash { background: #fff3cd; }
